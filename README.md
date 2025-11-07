@@ -6,6 +6,7 @@ A simple and efficient tokenizer for Marathi text built using Byte Pair Encoding
 
 **Benchmark Results (5 MB Data):**
 - **Data Size**: 5 MB
+- **vocab_size** = 5500
 - **Tokens Length**: 12,847,475
 - **IDs Length**: 1,433,412
 - **Compression Ratio**: **8.96x**
