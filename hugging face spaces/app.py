@@ -80,7 +80,10 @@ def tokenize_text(text):
             token_escaped = token_str.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
             html_parts.append(
                 f'<span style="background-color: {color}; color: #000; padding: 4px 8px; margin: 2px; '
-                f'border-radius: 4px; display: inline-block; font-weight: 500;" title="Token ID: {token_id}">{token_escaped}</span>'
+                f'border-radius: 4px; display: inline-block; font-weight: 500; vertical-align: top;" title="Token ID: {token_id}">'
+                f'<div style="text-align: center;">{token_escaped}</div>'
+                f'<div style="font-size: 10px; color: #555; margin-top: 2px; font-weight: normal;">{token_id}</div>'
+                f'</span>'
             )
         
         html_parts.append('</div>')
@@ -94,6 +97,39 @@ def tokenize_text(text):
     
     except Exception as e:
         return f'<p style="color: red;">Error: {str(e)}</p>'
+
+
+def decode_tokens(token_ids_str):
+    """
+    Decode token IDs back to text.
+    
+    Args:
+        token_ids_str: Comma-separated or space-separated token IDs
+        
+    Returns:
+        Decoded text string
+    """
+    if not token_ids_str or not token_ids_str.strip():
+        return "कृपया Token IDs प्रविष्ट करा।"
+    
+    try:
+        # Parse token IDs - handle both comma and space separated
+        token_ids_str = token_ids_str.strip()
+        if ',' in token_ids_str:
+            token_ids = [int(x.strip()) for x in token_ids_str.split(',') if x.strip()]
+        else:
+            # Space separated
+            token_ids = [int(x.strip()) for x in token_ids_str.split() if x.strip()]
+        
+        # Decode using tokenizer
+        decoded_text = tokenizer.decode(token_ids)
+        
+        return decoded_text
+    
+    except ValueError as e:
+        return f"Error: Invalid token ID format. Please enter comma or space-separated numbers. {str(e)}"
+    except Exception as e:
+        return f"Error: {str(e)}"
 
 
 # Create Gradio interface
@@ -139,6 +175,41 @@ with gr.Blocks(title="Marathi Tokenizer", theme=gr.themes.Soft()) as app:
         fn=tokenize_text,
         inputs=text_input,
         outputs=output_html
+    )
+    
+    # Decoder section
+    gr.Markdown("---")
+    gr.Markdown("### 🔄 Decoder")
+    gr.Markdown("Enter token IDs (comma or space-separated) to decode them back to Marathi text.")
+    
+    with gr.Row():
+        with gr.Column(scale=2):
+            token_ids_input = gr.Textbox(
+                label="Token IDs",
+                placeholder="e.g., 275, 3570, 755, 1521, 258, 164",
+                lines=2
+            )
+            decode_btn = gr.Button("Decode", variant="secondary", size="lg")
+        
+        with gr.Column(scale=3):
+            decoded_output = gr.Textbox(
+                label="Decoded Text",
+                lines=3,
+                interactive=False
+            )
+    
+    # Connect decode button
+    decode_btn.click(
+        fn=decode_tokens,
+        inputs=token_ids_input,
+        outputs=decoded_output
+    )
+    
+    # Also decode on Enter
+    token_ids_input.submit(
+        fn=decode_tokens,
+        inputs=token_ids_input,
+        outputs=decoded_output
     )
 
 
