@@ -2,6 +2,16 @@
 
 A simple and efficient tokenizer for Marathi text built using Byte Pair Encoding (BPE) and regex-based tokenization. This project includes a Gradio-based web interface for interactive tokenization with visual token highlighting.
 
+## 📊 Tokenizer Performance
+
+**Benchmark Results (5 MB Data):**
+- **Data Size**: 5 MB
+- **Tokens Length**: 12,847,475
+- **IDs Length**: 1,433,412
+- **Compression Ratio**: **8.96x**
+
+The tokenizer achieves an impressive 8.96x compression ratio, significantly reducing the number of tokens needed to represent Marathi text while maintaining full reconstruction capability.
+
 ## 📁 Project Structure
 
 ```
