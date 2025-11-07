@@ -45,10 +45,11 @@ def generate_color(token):
     g = (hash_val & 0x00FF00) >> 8
     b = hash_val & 0x0000FF
     
-    # Make colors lighter/pastel by mixing with white
-    r = min(255, int(r * 0.7 + 200 * 0.3))
-    g = min(255, int(g * 0.7 + 200 * 0.3))
-    b = min(255, int(b * 0.7 + 200 * 0.3))
+    # Make colors much lighter/pastel by mixing heavily with white
+    # Use 40% original color + 60% white (240) for very light pastel colors
+    r = min(255, int(r * 0.4 + 240 * 0.6))
+    g = min(255, int(g * 0.4 + 240 * 0.6))
+    b = min(255, int(b * 0.4 + 240 * 0.6))
     
     return f"#{r:02x}{g:02x}{b:02x}"
 
